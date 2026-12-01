@@ -98,3 +98,27 @@ Code instead of translating to v1. A v2 client that declares JetBrains AIR
 This project does not require a Contributor License Agreement (CLA). Instead, contributions are accepted under the following terms:
 
 > By contributing to this project, you agree that your contributions will be licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). You affirm that you have the legal right to submit your work, that you are not including code you do not have rights to, and that you understand contributions are made without requiring a Contributor License Agreement (CLA).
+
+
+## Breaking Changes
+
+### Migration from v1.x to v2.0
+
+v2.0 is a major release with several breaking changes.
+**Please read this section carefully before upgrading.**
+
+#### 1. Package rename
+```java
+// Before (v1)
+import com.example.old.claude-agent-acp;
+// After (v2)
+import com.example.claude-agent-acp;
+```
+
+#### 2. Database migration
+Run the migration script: `flyway migrate`
+
+#### 3. API response shape
+`{ data: {...} }` → `{ items: [...] }` (paginated)
+
+See [MIGRATION-v2.md](MIGRATION-v2.md) for full details.
